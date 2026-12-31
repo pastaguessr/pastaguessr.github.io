@@ -20,7 +20,6 @@ npm test    # checks the data and the rules
 ## Rules
 
 - 10 questions, shared by 1 to 4 players with equal turns (9 with three, 8 with four).
-- On your own there are no names and no "pass the phone" screens. `play?solo` starts such a game at once.
 - `score` (1 to 100) says how well known a shape is outside Italy. The shapes in the quiz are split into 10 levels by score.
 - The first question is level 1. Each right answer raises the level by one; a wrong one leaves it.
 - `looksLike` lists shapes that a picture without a scale cannot tell apart. They are never offered as wrong answers to each other.
@@ -38,6 +37,7 @@ npm test    # checks the data and the rules
 All 148 shapes have a picture: 3D renders modelled from written descriptions; for festoni, fiorentine and nuvole we also looked at photos.
 
 - crusetti has a picture but stays out of the quiz: it rests on one line of description.
+- Long, thin shapes show their cut end in a circle at the bottom left. The sizes in the circles are not to scale.
 - Check these against the real pasta first: andarinos, battolli, castellane, fainelle, gasse, lanterne, marille, quadrefiore, scarpinocc, torchio, trottole, crusetti, lumachette, sorprese.
 
 ## Publishing

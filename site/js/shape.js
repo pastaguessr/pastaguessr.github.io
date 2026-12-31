@@ -20,7 +20,7 @@ function render() {
 
   main.innerHTML = `
   <section class="split">
-    <div class="stage hero-stage">${picture(p, p.name)}</div>
+    <div class="stack" style="--gap: 8px"><div class="stage hero-stage">${picture(p, p.cutEnd ? `${p.name}, with the cut end in a circle` : p.name)}</div>${p.cutEnd ? '<p class="fine">In the circle: the cut end, not to scale.</p>' : ''}</div>
     <div class="stack">
       <h1 class="shape-name">${esc(p.name)}</h1>
       ${p.en ? `<p style="font-size: 22px">${esc(p.en.meaning)}.<br>Say it <strong>${esc(p.en.say)}</strong>.</p><div><h3>How to spot them</h3><p>${esc(p.en.spot)}</p></div>` : `<p style="font-size: 22px">${CATEGORIES[p.category]} pasta${p.region ? ` from ${REGIONS[p.region]}` : ''}.</p>`}
