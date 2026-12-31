@@ -47,6 +47,8 @@ All 149 shapes have a picture: 3D renders modelled from written descriptions; fo
 
 Every push to `main` runs the tests and publishes `site/` (`.github/workflows/deploy.yml`).
 
+The deploy adds `?v=<commit>` to the addresses of scripts, styles, data and pictures, so a page reload is enough to see a new version.
+
 The site is at <https://pastaguessr.github.io>.
 
 Set up once: Settings → Pages → Source: **GitHub Actions**.
