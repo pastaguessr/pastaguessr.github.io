@@ -19,6 +19,11 @@ function screen(blue, status, body) {
   scrollTo(0, 0);
 }
 const on = (selector, run) => root.querySelector(selector)?.addEventListener('click', run);
+// Counts games in GoatCounter. Does nothing when the script is blocked or still loading.
+function track(name) {
+  const n = game.players.length;
+  window.goatcounter?.count?.({ path: `${name}-${n}-player${n === 1 ? '' : 's'}`, title: name, event: true });
+}
 const count = () => `${game.index + 1} of ${game.total}`;
 
 function setup() {
@@ -37,6 +42,7 @@ function setup() {
 
 function start() {
   game = new Game(pastas, hasPicture, names.map((n, i) => n.trim() || `Player ${i + 1}`));
+  track('game-started');
   pass();
 }
 
@@ -86,6 +92,7 @@ function tell(q, chosen, { right, points, overcooked }) {
 }
 
 function end() {
+  track('game-finished');
   const rank = game.ranking();
   const best = rank[0].points;
   const top = rank.filter((p) => p.points === best);

@@ -60,3 +60,7 @@ Links have no `.html`: GitHub Pages and `npm start` both serve `/shapes` from `s
 
 - Map adapted (simplified) from [@svg-maps/italy](https://www.npmjs.com/package/@svg-maps/italy), CC BY 4.0. The credit on the shape page must stay.
 - Hanken Grotesk, SIL Open Font License, see `site/fonts/OFL.txt`.
+
+## Visitor counts
+
+[GoatCounter](https://www.goatcounter.com) counts visits, countries and pages, without cookies. The dashboard is at pastaguessr.goatcounter.com. `play.js` also sends `game-started-N-players` and `game-finished-N-players`. Visits from localhost are not counted.
