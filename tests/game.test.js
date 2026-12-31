@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { Game, withLevels, pickOptions } from '../site/js/game.js';
+import { Game, withLevels, pickOptions, nameLikeness, worth } from '../site/js/game.js';
 import { hasPicture } from '../site/js/data.js';
 
 const pastas = JSON.parse(readFileSync(new URL('../site/data/pastas.json', import.meta.url), 'utf8'));
@@ -27,20 +27,35 @@ test('right answers climb from level 1 to 10 with the pictures we have', () => {
   const levels = [];
   while (!g.over) { const q = g.ask(); levels.push(q.pasta.level); g.answer(q.pasta.name, 3); g.next(); }
   assert.deepEqual(levels, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-  assert.equal(g.players[0].points, 30);
+  assert.equal(g.players[0].points, 44);
+  assert.equal(g.possible, 44);
 });
 
 test('a wrong answer scores nothing and keeps the level', () => {
   const g = new Game(pastas, all, ['A']);
   const q = g.ask();
-  assert.deepEqual(g.answer(q.options.find((o) => o !== q.pasta.name), 1), { right: false, points: 0 });
-  assert.equal(g.level, 1);
+  assert.deepEqual(g.answer(q.options.find((o) => o !== q.pasta.name), 1), { right: false, points: 0, overcooked: false });
+  assert.equal(g.player.level, 1);
   assert.equal(g.answer(q.pasta.name, 1), null);
 });
 
-test('an overcooked right answer is worth 1', () => {
-  const g = new Game(pastas, all, ['A']);
-  assert.equal(g.answer(g.ask().pasta.name, 10).points, 1);
+test('a right answer is worth 2 to 6 points, more when it is harder, one less overcooked', () => {
+  const levels = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  assert.deepEqual(levels.map((l) => worth(l)), [3, 3, 3, 4, 4, 5, 5, 5, 6, 6]);
+  assert.deepEqual(levels.map((l) => worth(l, 10)), [2, 2, 2, 3, 3, 4, 4, 4, 5, 5]);
+});
+
+test('wrong names get easier to confuse with the right one as the level goes up', () => {
+  const pool = withLevels(pastas);
+  const average = (level) => {
+    const at = pool.filter((p) => p.level === level);
+    const v = at.flatMap((p) => Array.from({ length: 20 }, () => pickOptions(p, pool).filter((n) => n !== p.name)).flat().map((n) => nameLikeness(n, p.name)));
+    return v.reduce((a, b) => a + b, 0) / v.length;
+  };
+  const [easy, middle, hard] = [1, 5, 10].map(average);
+  assert.ok(easy < middle && middle < hard, `${easy} ${middle} ${hard}`);
+  const cappelletti = pool.find((p) => p.id === 'cappelletti');
+  assert.ok(pickOptions(cappelletti, pool).includes('Tortellini'));
 });
 
 test('1 to 4 players get equal turns and no repeats', () => {

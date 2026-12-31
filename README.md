@@ -21,8 +21,10 @@ npm test    # checks the data and the rules
 
 - 10 questions, shared by 1 to 4 players with equal turns (9 with three, 8 with four).
 - `score` (1 to 100) says how well known a shape is outside Italy. The shapes in the quiz are split into 10 levels by score.
-- The first question is level 1. Each right answer raises the level by one; a wrong one leaves it.
-- `looksLike` lists shapes that a picture without a scale cannot tell apart. They are never offered as wrong answers to each other.
+- Every player starts at level 1. Each right answer raises the level of that player's next question; a wrong one leaves it. With more players there are fewer turns each, so the steps are bigger (up to 3).
+- A right answer is worth 3 to 6 points by level, one less after ten seconds: 2 at least, 6 at most.
+- Wrong names get easier to confuse with the right one as the level goes up: similar name, same family, or compared on its page (`en.confusedWith`).
+- `looksLike` lists shapes that the pictures cannot tell apart. They are never offered as wrong answers to each other.
 
 ## Data
 

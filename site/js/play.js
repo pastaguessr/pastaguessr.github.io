@@ -1,5 +1,5 @@
 import { load, esc, picture, hasPicture } from './data.js';
-import { Game, AL_DENTE_SECONDS } from './game.js';
+import { Game, AL_DENTE_SECONDS, worth } from './game.js';
 
 const root = document.getElementById('game');
 const pastas = await load('pastas.json').catch(() => null);
@@ -43,7 +43,7 @@ function start() {
 function pass() {
   const solo = game.players.length === 1;
   screen(true, count(), `<h1>${solo ? 'Ready' : 'Pass the phone to'} ${esc(game.player.name)}${solo ? '?' : ''}</h1>${POT}
-    <p>You have ${AL_DENTE_SECONDS} seconds before the pasta overcooks. Al dente is worth 3 points, overcooked only 1.</p>
+    <p>You have ${AL_DENTE_SECONDS} seconds before the pasta overcooks. The harder the pasta, the more it’s worth: 3 to 6 points al dente, one less overcooked.</p>
     <button class="btn big" id="go">Drop the pasta</button>`);
   on('#go', ask);
 }
@@ -53,7 +53,7 @@ function ask() {
   let t0 = performance.now();
   const seconds = () => (performance.now() - t0) / 1000;
   screen(false, `${esc(game.player.name)}, ${count()}`, `<div class="cook"><i style="width: 0"></i></div>
-    <div class="cook-row"><span id="state">Al dente</span><span>Level ${q.pasta.level} of 10</span><span id="worth">3 points</span></div>
+    <div class="cook-row"><span id="state">Al dente</span><span>Level ${q.pasta.level} of 10</span><span id="worth">${worth(q.pasta.level)} points</span></div>
     <div class="stage question">${picture(q.pasta, 'The pasta to name')}</div>
     <h1 class="ask">What’s this pasta called?</h1>
     <div class="options">${q.options.map((o) => `<button>${esc(o)}</button>`).join('')}</div>`);
@@ -67,13 +67,13 @@ function ask() {
     clearInterval(clock);
     root.querySelector('.cook').classList.add('over');
     root.querySelector('#state').textContent = 'Overcooked';
-    root.querySelector('#worth').textContent = '1 point';
+    root.querySelector('#worth').textContent = `${worth(q.pasta.level, s)} points`;
   }, 250);
 }
 
-function tell(q, chosen, { right, points }) {
+function tell(q, chosen, { right, points, overcooked }) {
   const { pasta } = q;
-  const verdict = !right ? 'Your Italian just winced.' : points === 3 ? 'Perfect, al dente! +3' : 'Right, but overcooked. +1';
+  const verdict = !right ? 'Your Italian just winced.' : overcooked ? `Right, but overcooked. +${points}` : `Perfect, al dente! +${points}`;
   const mark = (o) => (o === pasta.name ? ['right', 'Correct'] : o === chosen ? ['wrong', 'Your answer'] : ['', '']);
   const last = game.index + 1 >= game.total;
   screen(false, `${esc(game.player.name)}, ${count()}`, `<div class="stage question small">${picture(pasta, pasta.name)}</div>
@@ -90,7 +90,7 @@ function end() {
   const best = rank[0].points;
   const top = rank.filter((p) => p.points === best);
   const solo = rank.length === 1;
-  const title = solo ? `${best} points out of ${game.total * 3}` : top.length > 1 ? 'It’s a draw. Ask the Italian.' : `${esc(top[0].name)} may enter the kitchen`;
+  const title = solo ? `${best} points out of ${game.possible}` : top.length > 1 ? 'It’s a draw. Ask the Italian.' : `${esc(top[0].name)} may enter the kitchen`;
   screen(true, 'Final score', `<h1>${title}</h1>
     <ol class="rank">${rank.map((p) => `<li class="${p.points === best ? 'first' : ''}"><span><strong>${esc(p.name)}</strong>${p.points === best ? 'Trusted with the pot' : 'On washing-up duty'}</span><span class="pts">${p.points}</span></li>`).join('')}</ol>
     <button class="btn big push" id="again">Demand a rematch</button>
