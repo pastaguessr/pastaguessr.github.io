@@ -12,7 +12,7 @@ npm test    # checks the data and the rules
 | Path | What it holds |
 | --- | --- |
 | `site/` | Everything that goes online |
-| `site/data/pastas.json` | 148 shapes: score, region, aliases, English texts |
+| `site/data/pastas.json` | 149 shapes: score, region, aliases, English texts |
 | `site/data/italy.json` | Region outlines for the map |
 | `site/images/` | One picture per shape |
 | `site/js/game.js` | Rules of the game, no DOM |
@@ -26,15 +26,16 @@ npm test    # checks the data and the rules
 
 ## Data
 
-`pastas.json` was exported from the "Database delle paste italiane" sheet on 30 December 2026. It does not sync: from here on, edit the JSON. Added since: manfettini. Removed: armonie, because nothing confirmed its shape.
+`pastas.json` was exported from the "Database delle paste italiane" sheet on 30 December 2026. It does not sync: from here on, edit the JSON. Added since: manfettini, nidi di rondine. Removed: armonie, because nothing confirmed its shape.
 
 - Scores are estimates, not measurements.
 - `aliases[].kind` is `synonym` (same shape) or `relative` (similar shape or local version). Entries with `confidence: "low"` were matched mostly by name and need checking.
 - `en` is `null` for shapes that still need English texts.
+- `en.confusedWith` is one shape to compare with, or a list of them.
 
 ## Pictures
 
-All 148 shapes have a picture: 3D renders modelled from written descriptions; for festoni, fiorentine and nuvole we also looked at photos.
+All 149 shapes have a picture: 3D renders modelled from written descriptions; for cappelletti, festoni, fiorentine and nuvole we also looked at photos.
 
 - crusetti has a picture but stays out of the quiz: it rests on one line of description.
 - Long, thin shapes show their cut end in a circle at the bottom left. The sizes in the circles are not to scale.

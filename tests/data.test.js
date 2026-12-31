@@ -30,7 +30,7 @@ test('fields hold known values', () => {
       assert.ok(['synonym', 'relative'].includes(a.kind), a.name);
     }
     for (const id of p.looksLike) assert.ok(pastas.find((o) => o.id === id)?.looksLike.includes(p.id), `${p.id} and ${id}`);
-    if (p.en) assert.ok(ids.has(p.en.confusedWith.id), p.id);
+    if (p.en) for (const c of [p.en.confusedWith].flat()) assert.ok(ids.has(c.id) && c.id !== p.id, p.id);
     if (p.image) assert.ok(existsSync(new URL(`../site/images/${p.image}`, import.meta.url)), `${p.id}: missing ${p.image}`);
   }
 });

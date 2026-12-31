@@ -14,7 +14,8 @@ function render() {
   const regions = [...byRegion].sort(([a, x], [b, y]) => (b === p.region) - (a === p.region) || y.length - x.length || a.localeCompare(b));
   const loose = (kind) => p.aliases.filter((a) => !a.region && a.kind === kind).map((a) => a.name);
   const away = regions.map(([id]) => id).filter((id) => id !== p.region);
-  const other = p.en && pastas.find((x) => x.id === p.en.confusedWith.id);
+  // One shape to compare with, or a list of them.
+  const others = p.en ? [p.en.confusedWith].flat().map((c) => ({ ...c, pasta: pastas.find((x) => x.id === c.id) })) : [];
   const label = `Map of Italy.${p.region ? ` Home region: ${REGIONS[p.region]}.` : ''}${away.length ? ` Other names in: ${away.map((r) => REGIONS[r]).join(', ')}.` : ''}`;
   const list = (title, items) => (items.length ? `<div><h3>${title}</h3><p>${items.map(esc).join(', ')}</p></div>` : '');
 
@@ -39,9 +40,9 @@ function render() {
     </div>
   </section>
   ${p.en ? `<section class="split">
-    <div class="stack"><h2>Don’t confuse them with ${esc(other.name.toLowerCase())}</h2><div class="pair">
-      <div>${picture(p)}<strong>${esc(p.name)}</strong><br>${esc(p.en.confusedWith.self)}</div>
-      <a href="shape?id=${other.id}" style="text-decoration: none">${picture(other)}<strong>${esc(other.name)}</strong><br>${esc(p.en.confusedWith.other)}</a></div></div>
+    <div class="stack"><h2>Don’t confuse them with ${others.map((c) => esc(c.pasta.name.toLowerCase())).join(' or ')}</h2><div class="pair">
+      <div>${picture(p)}<strong>${esc(p.name)}</strong><br>${esc(others[0].self)}</div>
+      ${others.map((c) => `<a href="shape?id=${c.id}" style="text-decoration: none">${picture(c.pasta)}<strong>${esc(c.pasta.name)}</strong><br>${esc(c.other)}</a>`).join('')}</div></div>
     <div class="stack argue"><h2>Start an argument</h2><p>${esc(p.en.argue)}</p></div>
   </section>` : ''}
   <p class="fine">Regional map adapted from <a href="https://www.npmjs.com/package/@svg-maps/italy">@svg-maps/italy</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>`;
