@@ -27,8 +27,8 @@ test('right answers climb from level 1 to 10 with the pictures we have', () => {
   const levels = [];
   while (!g.over) { const q = g.ask(); levels.push(q.pasta.level); g.answer(q.pasta.name, 3); g.next(); }
   assert.deepEqual(levels, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-  assert.equal(g.players[0].points, 44);
-  assert.equal(g.possible, 44);
+  assert.equal(g.players[0].points, 50);
+  assert.equal(g.possible, 50);
 });
 
 test('a wrong answer scores nothing and keeps the level', () => {
@@ -41,8 +41,8 @@ test('a wrong answer scores nothing and keeps the level', () => {
 
 test('a right answer is worth 2 to 6 points, more when it is harder, one less overcooked', () => {
   const levels = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-  assert.deepEqual(levels.map((l) => worth(l)), [3, 3, 3, 4, 4, 5, 5, 5, 6, 6]);
-  assert.deepEqual(levels.map((l) => worth(l, 10)), [2, 2, 2, 3, 3, 4, 4, 4, 5, 5]);
+  assert.deepEqual(levels.map((l) => worth(l)), [3, 4, 4, 5, 5, 5, 6, 6, 6, 6]);
+  assert.deepEqual(levels.map((l) => worth(l, 10)), [2, 3, 3, 4, 4, 4, 5, 5, 5, 5]);
 });
 
 test('wrong names get easier to confuse with the right one as the level goes up', () => {

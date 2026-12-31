@@ -29,7 +29,8 @@ export function pickPasta(playable, used, level, rng = Math.random) {
 }
 
 // Points for a right answer: 3 to 6 by level while al dente, one less once overcooked.
-export const worth = (level, seconds = 0) => 3 + Math.floor(((level - 1) * 4) / LEVELS) - (seconds < AL_DENTE_SECONDS ? 0 : 1);
+const POINTS = [3, 4, 4, 5, 5, 5, 6, 6, 6, 6]; // levels 1 to 10
+export const worth = (level, seconds = 0) => POINTS[level - 1] - (seconds < AL_DENTE_SECONDS ? 0 : 1);
 
 // How alike two names are, 0 to 1: the share of letter pairs that they have in common.
 const pairs = (name) => {
