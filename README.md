@@ -34,10 +34,11 @@ npm test    # checks the data and the rules
 
 ## Pictures
 
-142 of 149 shapes have a picture: 3D renders modelled from written descriptions, not photos.
+148 of 149 shapes have a picture: 3D renders modelled from written descriptions; for festoni, fiorentine and nuvole we also looked at photos.
 
-- No picture yet, because our sources do not describe the shape well enough: armonie, crusetti, festoni, fiorentine, lumachette, nuvole, sorprese. They stay out of the quiz.
-- Check these against the real pasta first: andarinos, battolli, castellane, fainelle, gasse, lanterne, marille, quadrefiore, scarpinocc, torchio, trottole.
+- No picture yet: armonie. We found the name on a pasta pack but nothing that shows the shape, so it stays out of the quiz.
+- crusetti has a picture but stays out of the quiz: it rests on one line of description.
+- Check these against the real pasta first: andarinos, battolli, castellane, fainelle, gasse, lanterne, marille, quadrefiore, scarpinocc, torchio, trottole, crusetti, lumachette, sorprese.
 
 ## Publishing
 
