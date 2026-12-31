@@ -4,8 +4,17 @@ const main = document.getElementById('shape');
 const [pastas, italy] = await Promise.all([load('pastas.json'), load('italy.json')]);
 const p = pastas.find((x) => x.id === new URLSearchParams(location.search).get('id'));
 
-if (p) render();
+if (p) { render(); track(); }
 else main.innerHTML = '<h1 class="big-title">That’s not a pasta we know</h1><p><a href="shapes">See all the shapes</a></p>';
+
+// Counts the visit once the name is known, with where it was opened from: the catalogue, the quiz or another shape.
+function track() {
+  const from = document.referrer.startsWith(location.origin) ? new URL(document.referrer).pathname.replace(/\.html$/, '') : null;
+  const referrer = { '/shapes': 'catalogue', '/play': 'quiz', '/shape': 'another shape' }[from] ?? (from ? 'site' : document.referrer);
+  const send = () => window.goatcounter?.count?.({ path: `/shape?id=${p.id}`, title: p.name, referrer });
+  if (window.goatcounter?.count) send();
+  else document.querySelector('script[data-goatcounter]')?.addEventListener('load', send);
+}
 
 function render() {
   document.title = `${p.name}: Che pasta è?`;

@@ -63,4 +63,4 @@ Links have no `.html`: GitHub Pages and `npm start` both serve `/shapes` from `s
 
 ## Visitor counts
 
-[GoatCounter](https://www.goatcounter.com) counts visits, countries and pages, without cookies. The dashboard is at pastaguessr.goatcounter.com. `play.js` also sends `game-started-N-players` and `game-finished-N-players`. Visits from localhost are not counted.
+[GoatCounter](https://www.goatcounter.com) counts visits, countries and pages, without cookies. The dashboard is at pastaguessr.goatcounter.com. `shape.js` counts each shape by name, with where it was opened from (catalogue, quiz or another shape) as the referrer. `play.js` also sends `game-started-N-players` and `game-finished-N-players`. Visits from localhost are not counted.
