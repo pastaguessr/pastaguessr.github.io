@@ -1,0 +1,58 @@
+import { load, esc, picture, REGIONS, CATEGORIES } from './data.js';
+
+const main = document.getElementById('shape');
+const [pastas, italy] = await Promise.all([load('pastas.json'), load('italy.json')]);
+const p = pastas.find((x) => x.id === new URLSearchParams(location.search).get('id'));
+
+if (p) render();
+else main.innerHTML = '<h1 class="big-title">That’s not a pasta we know</h1><p><a href="shapes.html">See all the shapes</a></p>';
+
+function render() {
+  document.title = `${p.name}: Che pasta è?`;
+  const byRegion = new Map();
+  for (const a of p.aliases) if (a.region) byRegion.set(a.region, [...(byRegion.get(a.region) ?? []), a.name]);
+  const regions = [...byRegion].sort(([a, x], [b, y]) => (b === p.region) - (a === p.region) || y.length - x.length || a.localeCompare(b));
+  const loose = (kind) => p.aliases.filter((a) => !a.region && a.kind === kind).map((a) => a.name);
+  const away = regions.map(([id]) => id).filter((id) => id !== p.region);
+  const other = p.en && pastas.find((x) => x.id === p.en.confusedWith.id);
+  const label = `Map of Italy.${p.region ? ` Home region: ${REGIONS[p.region]}.` : ''}${away.length ? ` Other names in: ${away.map((r) => REGIONS[r]).join(', ')}.` : ''}`;
+  const list = (title, items) => (items.length ? `<div><h3>${title}</h3><p>${items.map(esc).join(', ')}</p></div>` : '');
+
+  main.innerHTML = `
+  <section class="split">
+    <div class="stage hero-stage">${picture(p, p.name)}</div>
+    <div class="stack">
+      <h1 class="shape-name">${esc(p.name)}</h1>
+      ${p.en ? `<p style="font-size: 22px">${esc(p.en.meaning)}.<br>Say it <strong>${esc(p.en.say)}</strong>.</p><div><h3>How to spot them</h3><p>${esc(p.en.spot)}</p></div>` : `<p style="font-size: 22px">${CATEGORIES[p.category]} pasta${p.region ? ` from ${REGIONS[p.region]}` : ''}.</p>`}
+    </div>
+  </section>
+  <section class="split names">
+    <div class="stack">
+      <svg class="italy" viewBox="0 0 610 793" role="img" aria-label="${esc(label)}">${Object.entries(italy).map(([id, d]) => `<path data-id="${id}" class="${id === p.region ? 'home' : away.includes(id) ? 'also' : ''}" d="${d}"/>`).join('')}</svg>
+      <div class="legend">${p.region ? '<span><i class="dot home"></i>Home region</span>' : ''}${away.length ? '<span><i class="dot"></i>Other local names</span>' : ''}</div>
+    </div>
+    <div class="stack">
+      <h2>${p.aliases.length ? `${p.aliases.length} other name${p.aliases.length > 1 ? 's' : ''}` : 'One name, no arguments'}</h2>
+      <p>${p.region ? `Home is ${REGIONS[p.region]}.` : 'No single region claims this one.'}${p.aliases.length ? ' These are the local names and close relatives we have found.' : ''}</p>
+      <div id="regions">${regions.map(([id, n]) => `<button class="region" data-id="${id}" aria-pressed="false"><b><i class="dot ${id === p.region ? 'home' : ''}"></i>${REGIONS[id]}</b><span>${n.map(esc).join(', ')}</span></button>`).join('')}</div>
+      ${list('Also called', loose('synonym'))}${list('Close relatives', loose('relative'))}
+    </div>
+  </section>
+  ${p.en ? `<section class="split">
+    <div class="stack"><h2>Don’t confuse them with ${esc(other.name.toLowerCase())}</h2><div class="pair">
+      <div>${picture(p)}<strong>${esc(p.name)}</strong><br>${esc(p.en.confusedWith.self)}</div>
+      <a href="shape.html?id=${other.id}" style="text-decoration: none">${picture(other)}<strong>${esc(other.name)}</strong><br>${esc(p.en.confusedWith.other)}</a></div></div>
+    <div class="stack argue"><h2>Start an argument</h2><p>${esc(p.en.argue)}</p></div>
+  </section>` : ''}
+  <p class="fine">Regional map adapted from <a href="https://www.npmjs.com/package/@svg-maps/italy">@svg-maps/italy</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>`;
+
+  const map = main.querySelector('.italy');
+  document.getElementById('regions').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    for (const o of main.querySelectorAll('.region')) o.setAttribute('aria-pressed', on && o === b);
+    map.classList.toggle('focus', on);
+    for (const r of map.children) r.classList.toggle('on', on && r.dataset.id === b.dataset.id);
+  });
+}

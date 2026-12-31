@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All the shapes: Che pasta è?</title>
+<meta name="description" content="Every pasta shape in the game, with the names it goes by across Italy.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/shapes.js"></script>
+</head>
+<body>
+<header class="wrap bar"><a class="brand" href="./">Che pasta è?</a><a class="btn" href="play.html">Start a game</a></header>
+<main class="wrap stack" style="--gap: 28px">
+<h1 class="big-title">Yes, they’re all different</h1>
+<p id="count"></p>
+<div class="tools"><label>Search by any name <input id="search" type="search" autocomplete="off"></label><div class="chips" id="filters" role="group" aria-label="Kind of pasta"></div></div>
+<div class="cards" id="cards"></div>
+<p id="empty" role="status" hidden>No shape matches. Your Italian may know a local name for it.</p>
+</main>
+</body>
+</html>
