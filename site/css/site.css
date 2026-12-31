@@ -106,3 +106,4 @@ main.wrap { padding-block: 16px 56px; }
 .rank li.first { background: var(--yellow); }
 .rank strong { display: block; font-size: 21px; line-height: 1.2; overflow-wrap: anywhere; }
 .rank .pts { font-size: 34px; font-weight: 800; }
+h1[tabindex="-1"]:focus { outline: none; }
