@@ -15,6 +15,7 @@ npm test    # checks the data and the rules
 | `site/data/pastas.json` | 149 shapes: score, region, aliases, English texts |
 | `site/data/italy.json` | Region outlines for the map |
 | `site/images/` | One picture per shape |
+| `site/preview.jpg` | The picture chat apps show for a link to the site |
 | `site/js/game.js` | Rules of the game, no DOM |
 
 ## Rules
