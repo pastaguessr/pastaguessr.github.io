@@ -12,7 +12,7 @@ npm test    # checks the data and the rules
 | Path | What it holds |
 | --- | --- |
 | `site/` | Everything that goes online |
-| `site/data/pastas.json` | 149 shapes: score, region, aliases, English texts |
+| `site/data/pastas.json` | 148 shapes: score, region, aliases, English texts |
 | `site/data/italy.json` | Region outlines for the map |
 | `site/images/` | One picture per shape |
 | `site/js/game.js` | Rules of the game, no DOM |
@@ -26,7 +26,7 @@ npm test    # checks the data and the rules
 
 ## Data
 
-`pastas.json` was exported from the "Database delle paste italiane" sheet on 30 December 2026. It does not sync: from here on, edit the JSON. Added since: manfettini.
+`pastas.json` was exported from the "Database delle paste italiane" sheet on 30 December 2026. It does not sync: from here on, edit the JSON. Added since: manfettini. Removed: armonie, because nothing confirmed its shape.
 
 - Scores are estimates, not measurements.
 - `aliases[].kind` is `synonym` (same shape) or `relative` (similar shape or local version). Entries with `confidence: "low"` were matched mostly by name and need checking.
@@ -34,9 +34,8 @@ npm test    # checks the data and the rules
 
 ## Pictures
 
-148 of 149 shapes have a picture: 3D renders modelled from written descriptions; for festoni, fiorentine and nuvole we also looked at photos.
+All 148 shapes have a picture: 3D renders modelled from written descriptions; for festoni, fiorentine and nuvole we also looked at photos.
 
-- No picture yet: armonie. We found the name on a pasta pack but nothing that shows the shape, so it stays out of the quiz.
 - crusetti has a picture but stays out of the quiz: it rests on one line of description.
 - Check these against the real pasta first: andarinos, battolli, castellane, fainelle, gasse, lanterne, marille, quadrefiore, scarpinocc, torchio, trottole, crusetti, lumachette, sorprese.
 
@@ -48,7 +47,7 @@ The site is at <https://pastaguessr.github.io>.
 
 Set up once: Settings → Pages → Source: **GitHub Actions**.
 
-All links are relative, so the site also works from a project address such as `https://<user>.github.io/<repository>/`. Only the link on `404.html` assumes the root.
+Links have no `.html`: GitHub Pages and `npm start` both serve `/shapes` from `shapes.html`. All links are relative, so the site also works from a project address such as `https://<user>.github.io/<repository>/`. Only the link on `404.html` assumes the root.
 
 ## Credits
 

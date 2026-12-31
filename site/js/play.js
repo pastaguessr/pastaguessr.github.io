@@ -79,7 +79,7 @@ function tell(q, chosen, { right, points }) {
   screen(false, `${esc(game.player.name)}, ${count()}`, `<div class="stage question small">${picture(pasta, pasta.name)}</div>
     <h1 class="ask">${verdict}</h1>
     <div class="options">${q.options.map((o) => { const [c, t] = mark(o); return `<button disabled class="${c}">${esc(o)}${t ? `<small>${t}</small>` : ''}</button>`; }).join('')}</div>
-    <p>${pasta.en ? esc(pasta.en.why) : `These are ${esc(pasta.name)}.`} <a href="shape.html?id=${pasta.id}" target="_blank" rel="noopener">See all its names</a></p>
+    <p>${pasta.en ? esc(pasta.en.why) : `These are ${esc(pasta.name)}.`} <a href="shape?id=${pasta.id}" target="_blank" rel="noopener">See all its names</a></p>
     ${pasta.en ? `<div class="ask-box"><strong>Ask your Italian</strong><br>${esc(pasta.en.ask)}</div>` : ''}
     <button class="btn blue big push" id="next">${last ? 'See who won' : 'Next'}</button>`);
   on('#next', () => { game.next(); if (game.over) end(); else pass(); });
@@ -94,7 +94,7 @@ function end() {
   screen(true, 'Final score', `<h1>${title}</h1>
     <ol class="rank">${rank.map((p) => `<li class="${p.points === best ? 'first' : ''}"><span><strong>${esc(p.name)}</strong>${p.points === best ? 'Trusted with the pot' : 'On washing-up duty'}</span><span class="pts">${p.points}</span></li>`).join('')}</ol>
     <button class="btn big push" id="again">Demand a rematch</button>
-    <a class="link" style="text-align: center" href="shapes.html">Study the shapes first</a>`);
+    <a class="link" style="text-align: center" href="shapes">Study the shapes first</a>`);
   on('#again', start);
 }
 

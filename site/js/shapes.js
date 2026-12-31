@@ -16,7 +16,7 @@ function show() {
   $('cards').innerHTML = found.map((p) => {
     // When the match is an alias, say which one.
     const alias = q && !plain(p.name).includes(q) && p.aliases.find((a) => plain(a.name).includes(q));
-    return `<a href="shape.html?id=${p.id}"><div class="stage">${picture(p).replace('<img ', '<img loading="lazy" ')}</div><strong>${esc(p.name)}</strong><span>${esc(alias ? `also ${alias.name}` : p.en?.meaning ?? CATEGORIES[p.category])}</span></a>`;
+    return `<a href="shape?id=${p.id}"><div class="stage">${picture(p).replace('<img ', '<img loading="lazy" ')}</div><strong>${esc(p.name)}</strong><span>${esc(alias ? `also ${alias.name}` : p.en?.meaning ?? CATEGORIES[p.category])}</span></a>`;
   }).join('');
   $('empty').hidden = found.length > 0;
 }

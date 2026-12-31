@@ -5,7 +5,7 @@ const [pastas, italy] = await Promise.all([load('pastas.json'), load('italy.json
 const p = pastas.find((x) => x.id === new URLSearchParams(location.search).get('id'));
 
 if (p) render();
-else main.innerHTML = '<h1 class="big-title">That’s not a pasta we know</h1><p><a href="shapes.html">See all the shapes</a></p>';
+else main.innerHTML = '<h1 class="big-title">That’s not a pasta we know</h1><p><a href="shapes">See all the shapes</a></p>';
 
 function render() {
   document.title = `${p.name}: Che pasta è?`;
@@ -41,7 +41,7 @@ function render() {
   ${p.en ? `<section class="split">
     <div class="stack"><h2>Don’t confuse them with ${esc(other.name.toLowerCase())}</h2><div class="pair">
       <div>${picture(p)}<strong>${esc(p.name)}</strong><br>${esc(p.en.confusedWith.self)}</div>
-      <a href="shape.html?id=${other.id}" style="text-decoration: none">${picture(other)}<strong>${esc(other.name)}</strong><br>${esc(p.en.confusedWith.other)}</a></div></div>
+      <a href="shape?id=${other.id}" style="text-decoration: none">${picture(other)}<strong>${esc(other.name)}</strong><br>${esc(p.en.confusedWith.other)}</a></div></div>
     <div class="stack argue"><h2>Start an argument</h2><p>${esc(p.en.argue)}</p></div>
   </section>` : ''}
   <p class="fine">Regional map adapted from <a href="https://www.npmjs.com/package/@svg-maps/italy">@svg-maps/italy</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>`;
